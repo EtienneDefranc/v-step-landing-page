@@ -21,7 +21,7 @@ export default function CTA() {
           initial={{ opacity: 0, y: 40, scale: 0.98 }}
           animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.7, ease: "easeOut" as const }}
-          className="relative overflow-hidden rounded-3xl p-10 sm:p-16 text-center gradient-energy"
+          className="relative overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-16 text-center gradient-energy"
         >
           {/* Decorative blobs */}
           <div aria-hidden="true" className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-yellow-400 opacity-20 blur-3xl" />
@@ -44,9 +44,9 @@ export default function CTA() {
 
             <h2
               id="cta-heading"
-              className="text-3xl sm:text-5xl font-black text-white leading-tight max-w-2xl"
+              className="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight max-w-2xl"
             >
-              Entrena sin dolor.<br />
+              Entrena sin dolor.{" "}
               <span className="text-slate-900">Empieza hoy con V-Step.</span>
             </h2>
 

@@ -66,8 +66,8 @@ export default function Hero() {
         >
           {/* Badge */}
           <motion.div variants={itemVariants}>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold tracking-widest uppercase">
-              <Zap size={13} aria-hidden="true" className="fill-orange-400" />
+            <span className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[11px] sm:text-xs font-bold tracking-wider uppercase">
+              <Zap size={12} aria-hidden="true" className="fill-orange-400 shrink-0" />
               Suela Interna Modular · Voleibol Amateur
             </span>
           </motion.div>
@@ -75,7 +75,7 @@ export default function Hero() {
           {/* Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight"
+            className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight"
           >
             Entrena más.{" "}
             <span className="text-gradient-brand">Impacta menos.</span>
@@ -128,18 +128,18 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          {/* Value proposition pill */}
+          {/* Value proposition pills */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800"
+            className="flex flex-col xs:flex-row flex-wrap items-start xs:items-center gap-2 xs:gap-3 pt-4 border-t border-slate-800"
           >
             {[
               { icon: ShieldCheck, text: "Protege tus articulaciones" },
               { icon: Layers, text: "3 capas de absorción" },
-              { icon: Zap, text: "Compatible con tu calzado actual" },
+              { icon: Zap, text: "Compatible con tu calzado" },
             ].map(({ icon: Icon, text }) => (
               <span key={text} className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                <Icon size={13} className="text-orange-400" aria-hidden="true" />
+                <Icon size={13} className="text-orange-400 shrink-0" aria-hidden="true" />
                 {text}
               </span>
             ))}

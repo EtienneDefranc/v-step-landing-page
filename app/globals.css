@@ -27,15 +27,22 @@
   --color-border: #e2e8f0;
 }
 
-/* Smooth scroll */
+/* Smooth scroll + offset for fixed navbar */
 html {
   scroll-behavior: smooth;
+  /* Keeps anchor targets from hiding behind the fixed 72px navbar */
+  scroll-padding-top: 80px;
 }
 
 /* Focus ring */
 *:focus-visible {
   outline: 2px solid #f97316;
   outline-offset: 2px;
+}
+
+/* Prevent body scroll when mobile menu is open */
+body.menu-open {
+  overflow: hidden;
 }
 
 /* Brand gradients */
