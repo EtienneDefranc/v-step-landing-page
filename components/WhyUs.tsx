@@ -2,43 +2,50 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Lightbulb, Users, Cpu, BookOpen, Heart } from "lucide-react";
+import { Gem, MessageCircle, Zap, Award, Repeat, Heart } from "lucide-react";
 
 const reasons = [
   {
-    icon: Lightbulb,
-    title: "Innovación constante",
+    icon: Gem,
+    title: "Materiales premium",
     description:
-      "Nos mantenemos a la vanguardia de la investigación en diagnóstico molecular para ofrecerte lo mejor de la ciencia actual.",
+      "Trabajamos solo con materiales de calidad comprobada: EVA de alta densidad, espuma viscoelástica y tejidos transpirables.",
     gradient: "from-amber-400 to-orange-500",
   },
   {
-    icon: Users,
-    title: "Equipo especializado",
+    icon: MessageCircle,
+    title: "Atención personalizada",
     description:
-      "Contamos con profesionales de la salud, biotecnólogos y científicos comprometidos con la excelencia clínica.",
-    gradient: "from-blue-500 to-blue-700",
+      "Un asesor real te acompaña durante todo el proceso. No bots, no formularios genéricos. Tú hablas con una persona.",
+    gradient: "from-green-500 to-emerald-600",
   },
   {
-    icon: Cpu,
-    title: "Tecnología moderna",
+    icon: Zap,
+    title: "Proceso ágil",
     description:
-      "Empleamos plataformas de secuenciación de nueva generación (NGS) y bioinformática avanzada en cada análisis.",
-    gradient: "from-sky-400 to-blue-600",
+      "Sin turnos, sin esperas. Cotización en el mismo día y entrega en plazos acordados directamente contigo.",
+    gradient: "from-orange-500 to-amber-500",
   },
   {
-    icon: BookOpen,
-    title: "Enfoque científico",
+    icon: Award,
+    title: "Calidad garantizada",
     description:
-      "Cada resultado se basa en evidencia científica sólida y estándares internacionales de calidad diagnóstica.",
-    gradient: "from-emerald-400 to-teal-600",
+      "Si tu plantilla no cumple tus expectativas, la revisamos y ajustamos hasta que quedes conforme.",
+    gradient: "from-blue-500 to-indigo-500",
+  },
+  {
+    icon: Repeat,
+    title: "Seguimiento post-entrega",
+    description:
+      "Después de recibir tu plantilla, te hacemos seguimiento para asegurarnos de que funciona perfectamente.",
+    gradient: "from-violet-500 to-purple-600",
   },
   {
     icon: Heart,
-    title: "Atención personalizada",
+    title: "Enfocados en el deportista",
     description:
-      "Cada paciente es único. Nuestro equipo te acompaña durante todo el proceso con empatía y profesionalismo.",
-    gradient: "from-rose-400 to-pink-600",
+      "Amamos el deporte. Sabemos lo que significa entrenar duro y queremos que tu calzado nunca sea el problema.",
+    gradient: "from-rose-500 to-pink-500",
   },
 ];
 
@@ -54,7 +61,7 @@ export default function WhyUs() {
   return (
     <section
       id="por-que-elegirnos"
-      className="section-padding bg-slate-50"
+      className="section-padding bg-slate-900"
       aria-labelledby="whyus-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,21 +72,19 @@ export default function WhyUs() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="inline-block px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-semibold uppercase tracking-widest mb-4">
-            ¿Por qué elegirnos?
+          <span className="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-widest mb-4">
+            ¿Por qué FlexSole?
           </span>
           <h2
             id="whyus-heading"
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4"
+            className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
-            Ciencia, tecnología y{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-              compromiso humano
-            </span>
+            Calidad, velocidad y{" "}
+            <span className="text-gradient-brand">trato humano</span>
           </h2>
-          <p className="text-slate-500 text-lg leading-relaxed">
-            No somos solo un laboratorio. Somos un equipo comprometido con
-            transformar el diagnóstico médico en Ecuador y la región.
+          <p className="text-slate-400 text-lg leading-relaxed">
+            Somos un emprendimiento deportivo apasionado por el rendimiento y
+            la comodidad. Cada plantilla es importante para nosotros.
           </p>
         </motion.div>
 
@@ -89,26 +94,20 @@ export default function WhyUs() {
           variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {reasons.map((r, i) => {
+          {reasons.map((r) => {
             const Icon = r.icon;
             return (
               <motion.article
                 key={r.title}
                 variants={cardVariants}
-                className={`card-hover bg-white rounded-2xl border border-slate-100 shadow-sm p-7 flex flex-col gap-4 ${
-                  i === 4 ? "sm:col-span-2 lg:col-span-1" : ""
-                }`}
+                className="card-hover bg-slate-800/50 border border-slate-700/50 rounded-2xl p-7 flex flex-col gap-4"
                 aria-label={r.title}
               >
-                <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${r.gradient} flex items-center justify-center text-white shadow`}
-                >
+                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${r.gradient} flex items-center justify-center text-white shadow-lg`}>
                   <Icon size={22} aria-hidden="true" />
                 </div>
-                <h3 className="font-bold text-slate-800 text-lg">{r.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  {r.description}
-                </p>
+                <h3 className="font-black text-white text-lg">{r.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{r.description}</p>
               </motion.article>
             );
           })}

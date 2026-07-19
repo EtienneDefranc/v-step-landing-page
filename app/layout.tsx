@@ -9,41 +9,42 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "LiquidDx | Diagnóstico Temprano con Biopsia Líquida",
+  title: "FlexSole | Plantillas Deportivas Personalizadas",
   description:
-    "LiquidDx lleva la biopsia líquida a su alcance: detección temprana de enfermedades mediante análisis de sangre mínimamente invasivo, con resultados rápidos y precisos.",
+    "FlexSole crea plantillas deportivas personalizables para voleibol y deporte recreativo. Mayor comodidad, mejor soporte y menos lesiones. Personaliza la tuya por WhatsApp.",
   keywords: [
-    "biopsia líquida",
-    "diagnóstico temprano",
-    "detección de cáncer",
-    "análisis de sangre",
-    "biotecnología",
-    "HealthTech",
-    "oncología",
+    "plantillas deportivas",
+    "plantillas personalizadas",
+    "voleibol",
+    "soporte plantar",
+    "plantillas para zapatos",
+    "comodidad deportiva",
+    "prevención de lesiones",
+    "plantillas Ecuador",
   ],
-  authors: [{ name: "LiquidDx" }],
+  authors: [{ name: "FlexSole" }],
   openGraph: {
-    title: "LiquidDx | Diagnóstico Temprano con Biopsia Líquida",
+    title: "FlexSole | Plantillas Deportivas Personalizadas",
     description:
-      "Detección temprana de enfermedades mediante biopsia líquida: mínimamente invasivo, rápido y accesible.",
+      "Plantillas deportivas hechas a tu medida. Más comodidad, mejor rendimiento, sin lesiones.",
     type: "website",
     locale: "es_EC",
-    siteName: "LiquidDx",
+    siteName: "FlexSole",
     images: [
       {
-        url: "/hero-lab.png",
+        url: "/hero-insoles.png",
         width: 1200,
         height: 630,
-        alt: "LiquidDx – Diagnóstico con Biopsia Líquida",
+        alt: "FlexSole – Plantillas Deportivas Personalizadas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LiquidDx | Diagnóstico Temprano con Biopsia Líquida",
+    title: "FlexSole | Plantillas Deportivas Personalizadas",
     description:
-      "Detección temprana de enfermedades mediante biopsia líquida.",
-    images: ["/hero-lab.png"],
+      "Plantillas deportivas hechas a tu medida. Más comodidad, mejor rendimiento.",
+    images: ["/hero-insoles.png"],
   },
   robots: {
     index: true,

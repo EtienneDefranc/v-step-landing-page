@@ -2,32 +2,33 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Droplets, Timer, TrendingUp, UserCheck } from "lucide-react";
+import { MessageCircle, Sliders, Footprints, Zap } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 const benefits = [
   {
-    icon: Droplets,
-    title: "Mínimamente invasivo",
+    icon: Sliders,
+    title: "Configuración personalizada",
     description:
-      "Una simple extracción de sangre es suficiente. Sin cirugías, sin recuperación prolongada.",
+      "Cuéntanos tu deporte, tipo de pisada y molestias. Nosotros diseñamos tu plantilla a medida.",
   },
   {
-    icon: Timer,
-    title: "Resultados más rápidos",
+    icon: Footprints,
+    title: "Soporte exacto para tu pie",
     description:
-      "El análisis de biomarcadores en sangre permite acortar significativamente los tiempos diagnósticos.",
+      "El soporte de arco, el talón y la puntera se ajustan a las necesidades biomecánicas de tu pie.",
   },
   {
-    icon: TrendingUp,
-    title: "Seguimiento continuo",
+    icon: Zap,
+    title: "Materiales de alto rendimiento",
     description:
-      "Permite monitorear la evolución del paciente y la respuesta al tratamiento de forma periódica.",
+      "Usamos materiales EVA y espuma de memoria seleccionados para máxima amortiguación y durabilidad.",
   },
   {
-    icon: UserCheck,
-    title: "Diagnóstico oportuno",
+    icon: MessageCircle,
+    title: "Proceso simple por WhatsApp",
     description:
-      "Detectar alteraciones moleculares en estadíos tempranos aumenta las posibilidades de tratamiento exitoso.",
+      "Sin formularios complicados. Un asesor te guía por WhatsApp y en pocos pasos tienes tu plantilla lista.",
   },
 ];
 
@@ -43,7 +44,7 @@ export default function Solution() {
   return (
     <section
       id="solucion"
-      className="section-padding bg-white"
+      className="section-padding bg-slate-950"
       aria-labelledby="solution-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,38 +56,34 @@ export default function Solution() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-semibold uppercase tracking-widest mb-4">
+            <span className="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-widest mb-4">
               Nuestra Solución
             </span>
             <h2
               id="solution-heading"
-              className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6 leading-tight"
+              className="text-3xl sm:text-4xl font-black text-white mb-6 leading-tight"
             >
-              Biopsia líquida:{" "}
-              <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-                el análisis del futuro
-              </span>
+              La plantilla que se adapta{" "}
+              <span className="text-gradient-brand">a tu rendimiento</span>
             </h2>
-            <p className="text-slate-500 text-lg leading-relaxed mb-6">
-              La <strong className="text-slate-700">biopsia líquida</strong> es
-              una técnica de diagnóstico molecular que analiza material genético
-              liberado por células tumorales o enfermas directamente en el
-              torrente sanguíneo.
+            <p className="text-slate-400 text-lg leading-relaxed mb-6">
+              <strong className="text-white">FlexSole</strong> fabrica plantillas
+              deportivas diseñadas según las características únicas de tu pie y
+              tu deporte. Cada plantilla es el resultado de una conversación con
+              nuestros asesores para entender exactamente qué necesitas.
             </p>
-            <p className="text-slate-500 text-lg leading-relaxed mb-8">
-              A diferencia de las biopsias de tejido convencionales, no requiere
-              procedimientos quirúrgicos. Con una simple muestra de sangre, es
-              posible detectar ADN tumoral circulante (ctDNA), células tumorales
-              circulantes (CTCs) y otros biomarcadores de relevancia clínica.
+            <p className="text-slate-400 text-lg leading-relaxed mb-8">
+              Ya sea que juegues voleibol, entrenes en el gym o simplemente
+              camines mucho, hay una plantilla FlexSole pensada para ti.
             </p>
 
             {/* Highlight box */}
-            <div className="rounded-2xl gradient-blue-soft border border-blue-100 p-6">
-              <p className="text-blue-700 font-medium text-sm leading-relaxed">
-                💡 <strong>¿Sabías que?</strong> La biopsia líquida puede
-                detectar marcadores de enfermedad antes de que sean visibles en
-                estudios de imagen, abriendo una ventana de oportunidad única
-                para la intervención temprana.
+            <div className="rounded-2xl bg-orange-500/10 border border-orange-500/20 p-6">
+              <p className="text-orange-200 font-medium text-sm leading-relaxed">
+                🏐 <strong>Especial para voleibolistas:</strong> Nuestras
+                plantillas están diseñadas para absorber el impacto de los
+                saltos repetitivos, darte estabilidad lateral en los desplazamientos
+                y mantener tu pie fresco durante todo el partido.
               </p>
             </div>
           </motion.div>
@@ -97,7 +94,7 @@ export default function Solution() {
             animate={inView ? "visible" : "hidden"}
             variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } }}
             className="flex flex-col gap-4 list-none"
-            aria-label="Beneficios de la biopsia líquida"
+            aria-label="Características de la solución FlexSole"
           >
             {benefits.map((b) => {
               const Icon = b.icon;
@@ -105,22 +102,32 @@ export default function Solution() {
                 <motion.li
                   key={b.title}
                   variants={itemVariants}
-                  className="card-hover flex items-start gap-4 p-5 rounded-2xl border border-slate-100 bg-white shadow-sm"
+                  className="card-hover flex items-start gap-4 p-5 rounded-2xl border border-slate-800 bg-slate-900 shadow-sm"
                 >
-                  <div className="w-11 h-11 rounded-xl gradient-blue flex items-center justify-center text-white shrink-0">
+                  <div className="w-11 h-11 rounded-xl gradient-brand flex items-center justify-center text-white shrink-0 shadow-lg shadow-orange-500/20">
                     <Icon size={20} aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-800 mb-1">
-                      {b.title}
-                    </h3>
-                    <p className="text-slate-500 text-sm leading-relaxed">
-                      {b.description}
-                    </p>
+                    <h3 className="font-black text-white mb-1">{b.title}</h3>
+                    <p className="text-slate-400 text-sm leading-relaxed">{b.description}</p>
                   </div>
                 </motion.li>
               );
             })}
+
+            {/* CTA inline */}
+            <motion.li variants={itemVariants} className="list-none">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl gradient-brand text-white font-black shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.02] transition-all duration-200"
+                aria-label="Personalizar plantilla ahora por WhatsApp"
+              >
+                <MessageCircle size={20} aria-hidden="true" />
+                Quiero mi plantilla personalizada
+              </a>
+            </motion.li>
           </motion.ul>
         </div>
       </div>

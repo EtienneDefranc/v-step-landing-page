@@ -2,47 +2,45 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import {
-  MessageSquare,
-  CalendarCheck,
-  FlaskConical,
-  ClipboardList,
-} from "lucide-react";
+import { MessageCircle, Sliders, Package, Footprints } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    icon: MessageSquare,
-    title: "Solicita información",
+    icon: MessageCircle,
+    title: "Escríbenos por WhatsApp",
     description:
-      "Contáctanos por WhatsApp o completa el formulario. Nuestro equipo te responderá a la brevedad para resolver todas tus dudas.",
+      "Contáctanos con un simple mensaje. Un asesor te responde en menos de 24 horas para comenzar el proceso de personalización.",
   },
   {
     number: "02",
-    icon: CalendarCheck,
-    title: "Agenda una evaluación",
+    icon: Sliders,
+    title: "Cuéntanos tus necesidades",
     description:
-      "Coordina una consulta inicial con nuestros especialistas para evaluar tu caso y determinar el perfil de análisis más adecuado.",
+      "Tu deporte, tipo de pisada, número de pie y cualquier molestia que tengas. Mientras más detalles, mejor será tu plantilla.",
   },
   {
     number: "03",
-    icon: FlaskConical,
-    title: "Obtén tu muestra",
+    icon: Package,
+    title: "Recibe tu plantilla",
     description:
-      "Se realiza una simple extracción de sangre de forma ambulatoria. Sin cirugía, sin anestesia, sin hospitalización.",
+      "Fabricamos tu plantilla con los materiales seleccionados para tu perfil. La recibes lista para usar en tu calzado deportivo.",
   },
   {
     number: "04",
-    icon: ClipboardList,
-    title: "Recibe orientación especializada",
+    icon: Footprints,
+    title: "Entrena diferente",
     description:
-      "Recibirás los resultados con una explicación detallada por parte de nuestro equipo médico y científico.",
+      "Siente la diferencia desde el primer uso: mayor comodidad, mejor soporte y menos fatiga en cada entrenamiento.",
   },
 ];
 
 const lineVariants = {
   hidden: { scaleX: 0 },
-  visible: { scaleX: 1, transition: { duration: 0.8, ease: "easeOut" as const, delay: 0.3 } },
+  visible: {
+    scaleX: 1,
+    transition: { duration: 0.8, ease: "easeOut" as const, delay: 0.3 },
+  },
 };
 
 const cardVariants = {
@@ -61,7 +59,7 @@ export default function HowItWorks() {
   return (
     <section
       id="como-funciona"
-      className="section-padding bg-white"
+      className="section-padding bg-slate-950"
       aria-labelledby="how-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -72,21 +70,19 @@ export default function HowItWorks() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-semibold uppercase tracking-widest mb-4">
+          <span className="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-widest mb-4">
             ¿Cómo Funciona?
           </span>
           <h2
             id="how-heading"
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4"
+            className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
-            Cuatro pasos hacia un{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-              diagnóstico oportuno
-            </span>
+            Tu plantilla en{" "}
+            <span className="text-gradient-brand">4 pasos simples</span>
           </h2>
-          <p className="text-slate-500 text-lg leading-relaxed">
-            Hemos diseñado un proceso simple y acompañado para que puedas
-            acceder a tecnología de vanguardia sin complicaciones.
+          <p className="text-slate-400 text-lg leading-relaxed">
+            Sin visitas a tiendas, sin complicaciones. Todo el proceso lo
+            hacemos contigo directamente por WhatsApp.
           </p>
         </motion.div>
 
@@ -95,13 +91,13 @@ export default function HowItWorks() {
           {/* Connecting line (desktop) */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-slate-100"
+            className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-slate-800"
           >
             <motion.div
               variants={lineVariants}
               initial="hidden"
               animate={inView ? "visible" : "hidden"}
-              className="h-full w-full origin-left gradient-blue opacity-40 rounded-full"
+              className="h-full w-full origin-left gradient-brand opacity-60 rounded-full"
             />
           </div>
 
@@ -119,20 +115,16 @@ export default function HowItWorks() {
                   aria-label={`Paso ${step.number}: ${step.title}`}
                 >
                   {/* Icon circle */}
-                  <div className="relative z-10 w-20 h-20 rounded-2xl gradient-blue flex items-center justify-center text-white shadow-lg shadow-blue-100">
+                  <div className="relative z-10 w-20 h-20 rounded-2xl gradient-brand flex items-center justify-center text-white shadow-xl shadow-orange-500/20">
                     <Icon size={30} aria-hidden="true" />
-                    <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-white border-2 border-blue-200 text-blue-600 text-xs font-bold flex items-center justify-center shadow-sm">
+                    <span className="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-slate-900 border-2 border-orange-500 text-orange-400 text-xs font-black flex items-center justify-center shadow">
                       {step.number}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-slate-800 text-lg mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-slate-500 text-sm leading-relaxed">
-                      {step.description}
-                    </p>
+                    <h3 className="font-black text-white text-lg mb-2">{step.title}</h3>
+                    <p className="text-slate-400 text-sm leading-relaxed">{step.description}</p>
                   </div>
                 </motion.article>
               );

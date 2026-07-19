@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Droplets, Menu, X } from "lucide-react";
+import { Footprints, Menu, X } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
 
 const navLinks = [
@@ -27,7 +27,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-100"
+          ? "bg-slate-900/95 backdrop-blur-md shadow-lg border-b border-slate-800"
           : "bg-transparent"
       }`}
       role="banner"
@@ -39,14 +39,14 @@ export default function Navbar() {
         {/* Logo */}
         <a
           href="#"
-          className="flex items-center gap-2 font-bold text-xl text-primary"
-          aria-label="LiquidDx – inicio"
+          className="flex items-center gap-2 font-black text-xl"
+          aria-label="FlexSole – inicio"
         >
-          <span className="flex items-center justify-center w-8 h-8 rounded-lg gradient-blue text-white">
-            <Droplets size={18} aria-hidden="true" />
+          <span className="flex items-center justify-center w-8 h-8 rounded-lg gradient-brand text-white">
+            <Footprints size={17} aria-hidden="true" />
           </span>
-          <span className="text-slate-900">Liquid</span>
-          <span className="text-blue-600">Dx</span>
+          <span className="text-white">Flex</span>
+          <span className="text-gradient-brand">Sole</span>
         </a>
 
         {/* Desktop nav links */}
@@ -55,7 +55,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-200"
+                className="text-sm font-medium text-slate-300 hover:text-orange-400 transition-colors duration-200"
               >
                 {link.label}
               </a>
@@ -68,15 +68,15 @@ export default function Navbar() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full gradient-blue text-white text-sm font-semibold shadow-md hover:shadow-lg hover:opacity-95 transition-all duration-200"
-          aria-label="Solicitar información por WhatsApp"
+          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full gradient-brand text-white text-sm font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:opacity-95 transition-all duration-200"
+          aria-label="Personalizar plantilla por WhatsApp"
         >
-          Solicitar Información
+          Personalizar Plantilla
         </a>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+          className="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -95,7 +95,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-white border-t border-slate-100 shadow-lg overflow-hidden"
+            className="md:hidden bg-slate-900 border-t border-slate-800 shadow-xl overflow-hidden"
           >
             <ul className="flex flex-col px-4 py-4 gap-1 list-none" role="list">
               {navLinks.map((link) => (
@@ -103,7 +103,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                    className="block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-orange-400 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -114,10 +114,10 @@ export default function Navbar() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full text-center py-3 rounded-full gradient-blue text-white text-sm font-semibold"
-                  aria-label="Solicitar información por WhatsApp"
+                  className="block w-full text-center py-3 rounded-full gradient-brand text-white text-sm font-bold"
+                  aria-label="Personalizar plantilla deportiva"
                 >
-                  Solicitar Información
+                  Personalizar Plantilla
                 </a>
               </li>
             </ul>

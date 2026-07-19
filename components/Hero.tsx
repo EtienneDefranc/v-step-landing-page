@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { MessageCircle, ChevronDown, Microscope } from "lucide-react";
+import { MessageCircle, ChevronDown, Zap, Star } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
 
 const containerVariants = {
@@ -32,17 +32,24 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden bg-white"
+      className="relative min-h-screen flex items-center overflow-hidden bg-slate-900"
       aria-label="Sección principal"
     >
-      {/* Decorative background blobs */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none overflow-hidden"
-      >
-        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full bg-blue-50 opacity-70 blur-3xl" />
-        <div className="absolute -bottom-48 -left-24 w-[500px] h-[500px] rounded-full bg-sky-50 opacity-60 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-blue-50 opacity-30 blur-3xl" />
+      {/* Decorative background elements */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Orange glow top-right */}
+        <div className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full bg-orange-500 opacity-[0.07] blur-3xl" />
+        {/* Yellow glow bottom-left */}
+        <div className="absolute -bottom-60 -left-32 w-[600px] h-[600px] rounded-full bg-yellow-400 opacity-[0.06] blur-3xl" />
+        {/* Grid pattern overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -55,38 +62,30 @@ export default function Hero() {
         >
           {/* Badge */}
           <motion.div variants={itemVariants}>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-semibold tracking-wide uppercase">
-              <Microscope size={14} aria-hidden="true" />
-              Innovación en HealthTech
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold tracking-widest uppercase">
+              <Zap size={13} aria-hidden="true" className="fill-orange-400" />
+              Plantillas 100% Personalizables
             </span>
           </motion.div>
 
           {/* Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight"
           >
-            El futuro del{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10 bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-                diagnóstico temprano
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute bottom-1 left-0 w-full h-3 bg-blue-100 rounded-full -z-0 opacity-60"
-              />
-            </span>{" "}
-            comienza con una simple muestra de sangre.
+            Entrena con una{" "}
+            <span className="text-gradient-brand">plantilla diseñada</span>{" "}
+            para ti.
           </motion.h1>
 
           {/* Subheadline */}
           <motion.p
             variants={itemVariants}
-            className="text-lg text-slate-500 leading-relaxed max-w-xl"
+            className="text-lg text-slate-400 leading-relaxed max-w-xl"
           >
-            Nuestra tecnología de biopsia líquida permite detectar marcadores
-            moleculares en sangre de forma mínimamente invasiva, brindando
-            resultados más rápidos para un diagnóstico más oportuno.
+            Las plantillas genéricas no se adaptan a tu pie. Las nuestras sí.
+            Personaliza tu soporte, amortiguación y comodidad según tu deporte
+            y necesidades. Ideal para voleibol, deportes recreativos y uso diario.
           </motion.p>
 
           {/* CTA buttons */}
@@ -95,43 +94,42 @@ export default function Hero() {
             className="flex flex-col sm:flex-row gap-3 mt-2"
           >
             <a
-              href="#como-funciona"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full gradient-blue text-white font-semibold shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-200 hover:opacity-95 transition-all duration-200 text-base"
-              aria-label="Solicitar información sobre biopsia líquida"
-            >
-              Solicitar Información
-            </a>
-            <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full border-2 border-green-500 text-green-600 font-semibold hover:bg-green-50 transition-all duration-200 text-base"
-              aria-label="Contactar por WhatsApp"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full gradient-brand text-white font-black shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105 transition-all duration-200 text-base"
+              aria-label="Personalizar mi plantilla deportiva por WhatsApp"
             >
-              <MessageCircle size={18} aria-hidden="true" />
-              Contactar por WhatsApp
+              <MessageCircle size={20} aria-hidden="true" />
+              Personalizar mi Plantilla
+            </a>
+            <a
+              href="#como-funciona"
+              className="inline-flex items-center justify-center px-7 py-4 rounded-full border-2 border-slate-600 text-slate-300 font-bold hover:border-orange-500 hover:text-orange-400 transition-all duration-200 text-base"
+              aria-label="Ver cómo funciona el proceso"
+            >
+              ¿Cómo funciona?
             </a>
           </motion.div>
 
-          {/* Stats row */}
+          {/* Social proof */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap gap-6 pt-4 border-t border-slate-100"
+            className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-800"
           >
-            {[
-              { value: "≤30%", label: "de enfermedades detectadas a tiempo" },
-              { value: "≥90%", label: "menos invasivo que biopsia tradicional" },
-              { value: "<48h", label: "tiempo estimado de resultados" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col">
-                <span className="text-2xl font-bold text-blue-600">
-                  {stat.value}
-                </span>
-                <span className="text-xs text-slate-400 max-w-[140px] leading-tight mt-0.5">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
+            <div className="flex items-center gap-1">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <Star key={s} size={14} className="fill-yellow-400 text-yellow-400" aria-hidden="true" />
+              ))}
+            </div>
+            <span className="text-sm text-slate-400">
+              <span className="text-white font-bold">+100 deportistas</span> ya entrenan con FlexSole
+            </span>
+            <span className="text-slate-700">·</span>
+            <span className="text-sm text-slate-400">
+              Respuesta en{" "}
+              <span className="text-orange-400 font-bold">menos de 24h</span>
+            </span>
           </motion.div>
         </motion.div>
 
@@ -142,27 +140,26 @@ export default function Hero() {
           animate="visible"
           className="relative flex justify-center lg:justify-end"
         >
-          <div className="relative w-full max-w-[540px] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-blue-100 ring-1 ring-slate-100">
+          <div className="relative w-full max-w-[540px] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-black/50 ring-1 ring-slate-700">
             <Image
-              src="/hero-lab.png"
-              alt="Científico analizando muestra de sangre en laboratorio moderno de biotecnología"
+              src="/hero-insoles.png"
+              alt="Plantilla deportiva personalizada FlexSole con soporte de arco y materiales premium"
               fill
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 90vw, 50vw"
             />
+            {/* Dark overlay at bottom for text */}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
+
             {/* Floating accent card */}
-            <div className="absolute bottom-5 left-5 bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl gradient-blue flex items-center justify-center text-white shrink-0">
-                <Microscope size={18} aria-hidden="true" />
+            <div className="absolute bottom-5 left-5 bg-slate-900/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-xl border border-slate-700 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center text-white shrink-0 shadow">
+                <Zap size={18} aria-hidden="true" className="fill-white" />
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-800">
-                  Biopsia Líquida
-                </p>
-                <p className="text-xs text-slate-400">
-                  Mínimamente invasivo
-                </p>
+                <p className="text-xs font-black text-white">Plantilla Personalizada</p>
+                <p className="text-xs text-slate-400">Hecha para tu pie ✓</p>
               </div>
             </div>
           </div>
@@ -176,7 +173,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 transition-colors"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-500 hover:text-orange-400 transition-colors"
       >
         <span className="text-xs font-medium">Descubre más</span>
         <motion.div

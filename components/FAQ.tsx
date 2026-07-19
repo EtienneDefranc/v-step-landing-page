@@ -6,57 +6,60 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "¿Qué es una biopsia líquida?",
+    question: "¿Qué es una plantilla deportiva personalizable?",
     answer:
-      "Es una técnica diagnóstica no invasiva que analiza material biológico —como ADN tumoral circulante (ctDNA), células tumorales circulantes (CTCs) y exosomas— presente en la sangre u otros fluidos corporales. Permite detectar y monitorear enfermedades sin necesidad de biopsias de tejido convencionales.",
+      "Es una plantilla fabricada específicamente según las características de tu pie, tu deporte y tus necesidades. A diferencia de las plantillas genéricas que vienen incluidas en el calzado, las plantillas FlexSole se configuran en cuanto a soporte de arco, densidad, amortiguación y materiales para que se ajusten perfectamente a ti.",
   },
   {
-    question: "¿Es dolorosa la biopsia líquida?",
+    question: "¿Para qué deportes sirven las plantillas FlexSole?",
     answer:
-      "No. El procedimiento consiste únicamente en una extracción de sangre venosa rutinaria, igual a cualquier análisis de laboratorio convencional. No se requiere anestesia, incisiones ni tiempo de recuperación.",
+      "Están diseñadas principalmente para voleibol, pero funcionan excelente para fútbol, baloncesto, running, gym, y uso diario. Durante la conversación con tu asesor, adaptaremos la plantilla al deporte o uso que le vayas a dar.",
   },
   {
-    question: "¿Qué enfermedades puede ayudar a detectar?",
+    question: "¿Cómo sé qué plantilla necesito?",
     answer:
-      "La biopsia líquida es especialmente útil en oncología para la detección, seguimiento y evaluación de respuesta al tratamiento en cánceres como pulmón, colon, mama, próstata, entre otros. También tiene aplicaciones en el seguimiento de trasplantes y en el diagnóstico de enfermedades genéticas.",
+      "No necesitas saberlo de antemano. Nuestros asesores te hacen preguntas simples: ¿qué deporte practicas?, ¿tienes pie plano, cavo o normal?, ¿dónde sientes molestias? Con esa información configuramos la plantilla ideal para ti.",
   },
   {
-    question: "¿En cuánto tiempo obtengo resultados?",
+    question: "¿Cómo hago el pedido?",
     answer:
-      "El tiempo varía según el tipo de análisis, pero en general los resultados pueden estar disponibles en un plazo estimado de 24 a 72 horas desde la recepción de la muestra, dependiendo del panel de biomarcadores solicitado.",
+      "Por WhatsApp. Haz clic en cualquier botón de contacto de esta página y te llegará un mensaje preescrito. Un asesor real te responderá para iniciar el proceso. Sin formularios, sin correos, sin complicaciones.",
   },
   {
-    question: "¿Cómo solicito información o una evaluación?",
+    question: "¿Las plantillas se adaptan a cualquier calzado?",
     answer:
-      "Puedes contactarnos directamente por WhatsApp haciendo clic en cualquiera de los botones de contacto en esta página. Nuestro equipo te responderá para orientarte y coordinar una evaluación inicial personalizada.",
+      "Sí. Las fabricamos tomando en cuenta tu número de calzado para que se ajusten correctamente. Simplemente retiras la plantilla original de tu zapato deportivo y colocas la FlexSole. En la mayoría de calzados deportivos esto es muy sencillo.",
   },
   {
-    question: "¿Este servicio reemplaza a mi médico tratante?",
+    question: "¿Cuánto duran las plantillas?",
     answer:
-      "No. LiquidDx ofrece un análisis de apoyo diagnóstico basado en biomarcadores moleculares. Los resultados siempre deben ser interpretados e integrados por el médico tratante del paciente dentro de su contexto clínico completo.",
+      "Dependiendo del uso e intensidad del deporte, nuestras plantillas están diseñadas para durar entre 6 y 12 meses en uso regular. Los materiales de alta densidad mantienen sus propiedades de amortiguación mucho más tiempo que las plantillas de fábrica.",
   },
 ];
 
-function FAQItem({ question, answer, isOpen, onToggle }: {
+function FAQItem({
+  question,
+  answer,
+  isOpen,
+  onToggle,
+}: {
   question: string;
   answer: string;
   isOpen: boolean;
   onToggle: () => void;
 }) {
   return (
-    <div className="border border-slate-100 rounded-2xl bg-white overflow-hidden shadow-sm">
+    <div className="border border-slate-700/50 rounded-2xl bg-slate-800/40 overflow-hidden">
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-slate-50 transition-colors duration-200"
+        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-slate-700/30 transition-colors duration-200"
         aria-expanded={isOpen}
       >
-        <span className="font-semibold text-slate-800 text-base">
-          {question}
-        </span>
+        <span className="font-bold text-white text-base">{question}</span>
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.25 }}
-          className="shrink-0 text-blue-500"
+          className="shrink-0 text-orange-400"
           aria-hidden="true"
         >
           <ChevronDown size={20} />
@@ -72,7 +75,7 @@ function FAQItem({ question, answer, isOpen, onToggle }: {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" as const }}
           >
-            <p className="px-6 pb-5 text-slate-500 text-sm leading-relaxed border-t border-slate-50 pt-4">
+            <p className="px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-slate-700/50 pt-4">
               {answer}
             </p>
           </motion.div>
@@ -90,7 +93,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="section-padding bg-white"
+      className="section-padding bg-slate-950"
       aria-labelledby="faq-heading"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,20 +104,18 @@ export default function FAQ() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <span className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-semibold uppercase tracking-widest mb-4">
+          <span className="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-widest mb-4">
             Preguntas Frecuentes
           </span>
           <h2
             id="faq-heading"
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4"
+            className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
-            Resolvemos tus{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-              dudas
-            </span>
+            Todo lo que necesitas{" "}
+            <span className="text-gradient-brand">saber</span>
           </h2>
-          <p className="text-slate-500 text-lg">
-            ¿Tienes preguntas? Aquí encontrarás las respuestas más comunes.
+          <p className="text-slate-400 text-lg">
+            Resolvemos tus dudas antes de que empecemos.
           </p>
         </motion.div>
 
