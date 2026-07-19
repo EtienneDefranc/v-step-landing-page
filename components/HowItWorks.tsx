@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { MessageCircle, Sliders, Package, Footprints } from "lucide-react";
+import { MessageCircle, Ruler, Package, Footprints } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 const steps = [
   {
@@ -10,28 +11,28 @@ const steps = [
     icon: MessageCircle,
     title: "Escríbenos por WhatsApp",
     description:
-      "Contáctanos con un simple mensaje. Un asesor te responde en menos de 24 horas para comenzar el proceso de personalización.",
+      "Contáctanos con un mensaje. Un asesor te responde para iniciar el proceso y resolver todas tus dudas sobre el producto.",
   },
   {
     number: "02",
-    icon: Sliders,
-    title: "Cuéntanos tus necesidades",
+    icon: Ruler,
+    title: "Cuéntanos tu talla y uso",
     description:
-      "Tu deporte, tipo de pisada, número de pie y cualquier molestia que tengas. Mientras más detalles, mejor será tu plantilla.",
+      "Indícanos tu talla de calzado, el deporte que practicas y las molestias que tienes. Con esa información configuramos tu V-Step.",
   },
   {
     number: "03",
     icon: Package,
-    title: "Recibe tu plantilla",
+    title: "Recibe tu V-Step",
     description:
-      "Fabricamos tu plantilla con los materiales seleccionados para tu perfil. La recibes lista para usar en tu calzado deportivo.",
+      "Fabricamos tu suela modular con los materiales seleccionados y la enviamos lista para colocarla en tu zapatilla favorita.",
   },
   {
     number: "04",
     icon: Footprints,
-    title: "Entrena diferente",
+    title: "Entrena con protección real",
     description:
-      "Siente la diferencia desde el primer uso: mayor comodidad, mejor soporte y menos fatiga en cada entrenamiento.",
+      "Siente la diferencia desde el primer entrenamiento: menos impacto, más comodidad, mejor estabilidad en cada salto y aterrizaje.",
   },
 ];
 
@@ -77,16 +78,15 @@ export default function HowItWorks() {
             id="how-heading"
             className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
-            Tu plantilla en{" "}
+            Tu V-Step en{" "}
             <span className="text-gradient-brand">4 pasos simples</span>
           </h2>
           <p className="text-slate-400 text-lg leading-relaxed">
-            Sin visitas a tiendas, sin complicaciones. Todo el proceso lo
-            hacemos contigo directamente por WhatsApp.
+            Todo el proceso es directo y sencillo, sin filas ni trámites.
+            Hablamos contigo por WhatsApp y coordinamos la entrega.
           </p>
         </motion.div>
 
-        {/* Steps */}
         <div className="relative">
           {/* Connecting line (desktop) */}
           <div
@@ -114,14 +114,12 @@ export default function HowItWorks() {
                   className="relative flex flex-col items-center text-center gap-4"
                   aria-label={`Paso ${step.number}: ${step.title}`}
                 >
-                  {/* Icon circle */}
                   <div className="relative z-10 w-20 h-20 rounded-2xl gradient-brand flex items-center justify-center text-white shadow-xl shadow-orange-500/20">
                     <Icon size={30} aria-hidden="true" />
                     <span className="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-slate-900 border-2 border-orange-500 text-orange-400 text-xs font-black flex items-center justify-center shadow">
                       {step.number}
                     </span>
                   </div>
-
                   <div>
                     <h3 className="font-black text-white text-lg mb-2">{step.title}</h3>
                     <p className="text-slate-400 text-sm leading-relaxed">{step.description}</p>
@@ -131,6 +129,25 @@ export default function HowItWorks() {
             })}
           </div>
         </div>
+
+        {/* Bottom CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.8, duration: 0.5 }}
+          className="text-center mt-16"
+        >
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full gradient-brand text-white font-black text-base shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 transition-all duration-200"
+            aria-label="Empezar el proceso de pedido por WhatsApp"
+          >
+            <MessageCircle size={20} aria-hidden="true" />
+            Empezar ahora por WhatsApp
+          </a>
+        </motion.div>
       </div>
     </section>
   );

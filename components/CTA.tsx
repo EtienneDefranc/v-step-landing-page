@@ -26,10 +26,9 @@ export default function CTA() {
           {/* Decorative blobs */}
           <div aria-hidden="true" className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-yellow-400 opacity-20 blur-3xl" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-red-600 opacity-20 blur-3xl" />
-          {/* Grid pattern overlay */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-[0.08]"
+            className="absolute inset-0 opacity-[0.07]"
             style={{
               backgroundImage:
                 "linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)",
@@ -40,20 +39,20 @@ export default function CTA() {
           <div className="relative z-10 flex flex-col items-center gap-6">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-white/90 text-xs font-bold uppercase tracking-widest">
               <Zap size={13} aria-hidden="true" className="fill-white" />
-              Personalización por WhatsApp
+              Contacto directo por WhatsApp
             </span>
 
             <h2
               id="cta-heading"
               className="text-3xl sm:text-5xl font-black text-white leading-tight max-w-2xl"
             >
-              Tu próximo paso es<br />
-              una plantilla a tu medida.
+              Entrena sin dolor.<br />
+              <span className="text-slate-900">Empieza hoy con V-Step.</span>
             </h2>
 
             <p className="text-white/80 text-lg max-w-xl leading-relaxed">
-              Escríbenos ahora. En menos de 24 horas tienes tu cotización y
-              comenzamos a crear tu plantilla personalizada.
+              Cuéntanos tu talla y cómo usas tu calzado. En menos de 24 horas
+              tienes tu cotización y comenzamos a fabricar tu suela modular.
             </p>
 
             <motion.a
@@ -63,15 +62,15 @@ export default function CTA() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
               className="mt-2 inline-flex items-center gap-3 px-8 py-4 rounded-full bg-slate-900 text-white font-black text-lg shadow-2xl shadow-black/30 hover:bg-slate-800 transition-colors duration-200"
-              aria-label="Personalizar plantilla deportiva por WhatsApp"
+              aria-label="Pedir V-Step por WhatsApp ahora"
             >
               <MessageCircle size={22} aria-hidden="true" />
-              Personalizar mi Plantilla
+              Pedir mi V-Step ahora
               <ArrowRight size={18} aria-hidden="true" />
             </motion.a>
 
             <p className="text-white/50 text-xs mt-2">
-              Sin compromiso · Respuesta garantizada en menos de 24h
+              Sin compromiso · Respuesta en menos de 24h · Envío coordinado contigo
             </p>
           </div>
         </motion.div>

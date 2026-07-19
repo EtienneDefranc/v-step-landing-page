@@ -6,43 +6,38 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "¿Qué es una plantilla deportiva personalizable?",
+    question: "¿Qué materiales tiene la suela V-Step?",
     answer:
-      "Es una plantilla fabricada específicamente según las características de tu pie, tu deporte y tus necesidades. A diferencia de las plantillas genéricas que vienen incluidas en el calzado, las plantillas FlexSole se configuran en cuanto a soporte de arco, densidad, amortiguación y materiales para que se ajusten perfectamente a ti.",
+      "V-Step está fabricada con tres capas específicas: (1) material viscoelástico, que absorbe y distribuye el impacto de saltos y aterrizajes; (2) espuma EVA de alta densidad, que aporta amortiguación, ligereza y resistencia a la compresión; y (3) base de caucho de alta densidad, que brinda agarre, estabilidad y resistencia al desgaste en diferentes superficies.",
   },
   {
-    question: "¿Para qué deportes sirven las plantillas FlexSole?",
+    question: "¿Para qué tipo de jugador está diseñada V-Step?",
     answer:
-      "Están diseñadas principalmente para voleibol, pero funcionan excelente para fútbol, baloncesto, running, gym, y uso diario. Durante la conversación con tu asesor, adaptaremos la plantilla al deporte o uso que le vayas a dar.",
+      "V-Step está diseñada específicamente para jugadores amateurs de voleibol que practican en canchas de cemento, madera, baldosa o superficies sintéticas, y que experimentan molestias o fatiga en tobillos, rodillas o pies durante sus entrenamientos. También es útil para deportistas recreativos que buscan mayor comodidad sin invertir en calzado especializado costoso.",
   },
   {
-    question: "¿Cómo sé qué plantilla necesito?",
+    question: "¿Se adapta a mi zapatilla actual?",
     answer:
-      "No necesitas saberlo de antemano. Nuestros asesores te hacen preguntas simples: ¿qué deporte practicas?, ¿tienes pie plano, cavo o normal?, ¿dónde sientes molestias? Con esa información configuramos la plantilla ideal para ti.",
+      "Sí. V-Step viene con tallas estándar y líneas de recorte incorporadas para ajustarse a la mayoría de modelos de zapatilla deportiva. Simplemente retiras la plantilla original de tu calzado y colocas la V-Step. El proceso no requiere herramientas ni conocimientos especiales.",
   },
   {
-    question: "¿Cómo hago el pedido?",
+    question: "¿Funciona en cemento? ¿Y en madera o sintético?",
     answer:
-      "Por WhatsApp. Haz clic en cualquier botón de contacto de esta página y te llegará un mensaje preescrito. Un asesor real te responderá para iniciar el proceso. Sin formularios, sin correos, sin complicaciones.",
+      "Sí. V-Step mantiene sus propiedades de amortiguación y agarre en cemento, madera, baldosa y superficies sintéticas. Los materiales seleccionados conservan su rendimiento independientemente del tipo de cancha donde entrenes.",
   },
   {
-    question: "¿Las plantillas se adaptan a cualquier calzado?",
+    question: "¿Cuánto tiempo duran las plantillas V-Step?",
     answer:
-      "Sí. Las fabricamos tomando en cuenta tu número de calzado para que se ajusten correctamente. Simplemente retiras la plantilla original de tu zapato deportivo y colocas la FlexSole. En la mayoría de calzados deportivos esto es muy sencillo.",
+      "Los materiales de V-Step están seleccionados para conservar sus propiedades durante toda la temporada deportiva con uso regular. El EVA de alta densidad y el caucho mantienen su estructura y capacidad de amortiguación por más tiempo que las plantillas genéricas de fábrica. La duración exacta varía según la intensidad de uso.",
   },
   {
-    question: "¿Cuánto duran las plantillas?",
+    question: "¿Cómo hago mi pedido?",
     answer:
-      "Dependiendo del uso e intensidad del deporte, nuestras plantillas están diseñadas para durar entre 6 y 12 meses en uso regular. Los materiales de alta densidad mantienen sus propiedades de amortiguación mucho más tiempo que las plantillas de fábrica.",
+      "Todo el proceso es por WhatsApp. Haz clic en el botón de contacto, indícanos tu talla de calzado, el deporte que practicas y cualquier molestia específica que tengas. Un asesor te atenderá, te dará la cotización y coordinará la entrega directamente contigo. Sin formularios ni intermediarios.",
   },
 ];
 
-function FAQItem({
-  question,
-  answer,
-  isOpen,
-  onToggle,
-}: {
+function FAQItem({ question, answer, isOpen, onToggle }: {
   question: string;
   answer: string;
   isOpen: boolean;
@@ -112,10 +107,10 @@ export default function FAQ() {
             className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
             Todo lo que necesitas{" "}
-            <span className="text-gradient-brand">saber</span>
+            <span className="text-gradient-brand">saber sobre V-Step</span>
           </h2>
           <p className="text-slate-400 text-lg">
-            Resolvemos tus dudas antes de que empecemos.
+            Respondemos las dudas más comunes antes de tu pedido.
           </p>
         </motion.div>
 

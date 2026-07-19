@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { MessageCircle, ChevronDown, Zap, Star } from "lucide-react";
+import { MessageCircle, ChevronDown, Zap, ShieldCheck, Layers } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
 
 const containerVariants = {
@@ -28,6 +28,13 @@ const imageVariants = {
   },
 };
 
+// Floating material layer badges
+const layers = [
+  { label: "Material Viscoelástico", sub: "Absorción de impacto", color: "text-blue-400", dot: "bg-blue-400" },
+  { label: "Espuma EVA", sub: "Alta densidad y ligereza", color: "text-orange-400", dot: "bg-orange-400" },
+  { label: "Base de Caucho", sub: "Antideslizante", color: "text-slate-300", dot: "bg-slate-400" },
+];
+
 export default function Hero() {
   return (
     <section
@@ -35,18 +42,15 @@ export default function Hero() {
       className="relative min-h-screen flex items-center overflow-hidden bg-slate-900"
       aria-label="Sección principal"
     >
-      {/* Decorative background elements */}
+      {/* Background decoration */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Orange glow top-right */}
-        <div className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full bg-orange-500 opacity-[0.07] blur-3xl" />
-        {/* Yellow glow bottom-left */}
-        <div className="absolute -bottom-60 -left-32 w-[600px] h-[600px] rounded-full bg-yellow-400 opacity-[0.06] blur-3xl" />
-        {/* Grid pattern overlay */}
+        <div className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full bg-orange-500 opacity-[0.06] blur-3xl" />
+        <div className="absolute -bottom-60 -left-32 w-[500px] h-[500px] rounded-full bg-blue-500 opacity-[0.05] blur-3xl" />
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.025]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+              "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
@@ -64,7 +68,7 @@ export default function Hero() {
           <motion.div variants={itemVariants}>
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold tracking-widest uppercase">
               <Zap size={13} aria-hidden="true" className="fill-orange-400" />
-              Plantillas 100% Personalizables
+              Suela Interna Modular · Voleibol Amateur
             </span>
           </motion.div>
 
@@ -73,9 +77,8 @@ export default function Hero() {
             variants={itemVariants}
             className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight"
           >
-            Entrena con una{" "}
-            <span className="text-gradient-brand">plantilla diseñada</span>{" "}
-            para ti.
+            Entrena más.{" "}
+            <span className="text-gradient-brand">Impacta menos.</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -83,53 +86,63 @@ export default function Hero() {
             variants={itemVariants}
             className="text-lg text-slate-400 leading-relaxed max-w-xl"
           >
-            Las plantillas genéricas no se adaptan a tu pie. Las nuestras sí.
-            Personaliza tu soporte, amortiguación y comodidad según tu deporte
-            y necesidades. Ideal para voleibol, deportes recreativos y uso diario.
+            <strong className="text-white">V-Step</strong> es la suela interna modular
+            diseñada para jugadores amateurs de voleibol. Absorbe y distribuye el
+            impacto de saltos y aterrizajes, protegiendo tobillos, rodillas y
+            articulaciones — sin necesidad de comprar calzado costoso.
           </motion.p>
 
-          {/* CTA buttons */}
-          <motion.div
+          {/* Material layers */}
+          <motion.ul
             variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-3 mt-2"
+            className="flex flex-col gap-2 list-none"
+            aria-label="Capas del material V-Step"
           >
+            {layers.map((layer) => (
+              <li key={layer.label} className="flex items-center gap-3">
+                <span className={`w-2 h-2 rounded-full ${layer.dot} shrink-0`} aria-hidden="true" />
+                <span className={`text-sm font-bold ${layer.color}`}>{layer.label}</span>
+                <span className="text-slate-600 text-xs">— {layer.sub}</span>
+              </li>
+            ))}
+          </motion.ul>
+
+          {/* CTA buttons */}
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-3 mt-2">
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full gradient-brand text-white font-black shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105 transition-all duration-200 text-base"
-              aria-label="Personalizar mi plantilla deportiva por WhatsApp"
+              aria-label="Pedir mi V-Step por WhatsApp"
             >
               <MessageCircle size={20} aria-hidden="true" />
-              Personalizar mi Plantilla
+              Pedir mi V-Step
             </a>
             <a
-              href="#como-funciona"
+              href="#solucion"
               className="inline-flex items-center justify-center px-7 py-4 rounded-full border-2 border-slate-600 text-slate-300 font-bold hover:border-orange-500 hover:text-orange-400 transition-all duration-200 text-base"
-              aria-label="Ver cómo funciona el proceso"
+              aria-label="Conocer más sobre V-Step"
             >
-              ¿Cómo funciona?
+              Conocer el producto
             </a>
           </motion.div>
 
-          {/* Social proof */}
+          {/* Value proposition pill */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-800"
+            className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800"
           >
-            <div className="flex items-center gap-1">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} size={14} className="fill-yellow-400 text-yellow-400" aria-hidden="true" />
-              ))}
-            </div>
-            <span className="text-sm text-slate-400">
-              <span className="text-white font-bold">+100 deportistas</span> ya entrenan con FlexSole
-            </span>
-            <span className="text-slate-700">·</span>
-            <span className="text-sm text-slate-400">
-              Respuesta en{" "}
-              <span className="text-orange-400 font-bold">menos de 24h</span>
-            </span>
+            {[
+              { icon: ShieldCheck, text: "Protege tus articulaciones" },
+              { icon: Layers, text: "3 capas de absorción" },
+              { icon: Zap, text: "Compatible con tu calzado actual" },
+            ].map(({ icon: Icon, text }) => (
+              <span key={text} className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+                <Icon size={13} className="text-orange-400" aria-hidden="true" />
+                {text}
+              </span>
+            ))}
           </motion.div>
         </motion.div>
 
@@ -142,24 +155,23 @@ export default function Hero() {
         >
           <div className="relative w-full max-w-[540px] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-black/50 ring-1 ring-slate-700">
             <Image
-              src="/hero-insoles.png"
-              alt="Plantilla deportiva personalizada FlexSole con soporte de arco y materiales premium"
+              src="/vstep-hero.png"
+              alt="V-Step suela interna modular con capas de material viscoelástico, EVA y caucho antideslizante"
               fill
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 90vw, 50vw"
             />
-            {/* Dark overlay at bottom for text */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent" />
 
-            {/* Floating accent card */}
+            {/* Floating badge */}
             <div className="absolute bottom-5 left-5 bg-slate-900/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-xl border border-slate-700 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center text-white shrink-0 shadow">
-                <Zap size={18} aria-hidden="true" className="fill-white" />
+              <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center text-white shrink-0">
+                <Layers size={18} aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-black text-white">Plantilla Personalizada</p>
-                <p className="text-xs text-slate-400">Hecha para tu pie ✓</p>
+                <p className="text-xs font-black text-white">Suela Modular V-Step</p>
+                <p className="text-xs text-slate-400">Absorción inteligente de impacto ✓</p>
               </div>
             </div>
           </div>
@@ -176,10 +188,7 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-500 hover:text-orange-400 transition-colors"
       >
         <span className="text-xs font-medium">Descubre más</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.4 }}
-        >
+        <motion.div animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.4 }}>
           <ChevronDown size={20} aria-hidden="true" />
         </motion.div>
       </motion.a>

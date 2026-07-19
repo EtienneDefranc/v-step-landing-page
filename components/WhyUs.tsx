@@ -2,49 +2,49 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Gem, MessageCircle, Zap, Award, Repeat, Heart } from "lucide-react";
+import { Layers, DollarSign, Scissors, Wrench, Repeat, Heart } from "lucide-react";
 
 const reasons = [
   {
-    icon: Gem,
-    title: "Materiales premium",
+    icon: Layers,
+    title: "3 materiales, 1 suela que trabaja por ti",
     description:
-      "Trabajamos solo con materiales de calidad comprobada: EVA de alta densidad, espuma viscoelástica y tejidos transpirables.",
-    gradient: "from-amber-400 to-orange-500",
-  },
-  {
-    icon: MessageCircle,
-    title: "Atención personalizada",
-    description:
-      "Un asesor real te acompaña durante todo el proceso. No bots, no formularios genéricos. Tú hablas con una persona.",
-    gradient: "from-green-500 to-emerald-600",
-  },
-  {
-    icon: Zap,
-    title: "Proceso ágil",
-    description:
-      "Sin turnos, sin esperas. Cotización en el mismo día y entrega en plazos acordados directamente contigo.",
+      "Viscoelástico + EVA alta densidad + caucho antideslizante. Cada capa tiene un propósito específico: absorber, amortiguar y estabilizar.",
     gradient: "from-orange-500 to-amber-500",
   },
   {
-    icon: Award,
-    title: "Calidad garantizada",
+    icon: DollarSign,
+    title: "Accesible sin sacrificar calidad",
     description:
-      "Si tu plantilla no cumple tus expectativas, la revisamos y ajustamos hasta que quedes conforme.",
+      "Todos los materiales se obtienen de proveedores nacionales. Una alternativa real para quien no puede pagar $150+ en calzado especializado.",
+    gradient: "from-emerald-500 to-teal-500",
+  },
+  {
+    icon: Scissors,
+    title: "Diseño adaptable",
+    description:
+      "Líneas de recorte incorporadas para ajustar la talla a tu calzado exacto. Sin modificaciones, sin pegamentos adicionales.",
     gradient: "from-blue-500 to-indigo-500",
   },
   {
-    icon: Repeat,
-    title: "Seguimiento post-entrega",
+    icon: Wrench,
+    title: "Fácil instalación y mantenimiento",
     description:
-      "Después de recibir tu plantilla, te hacemos seguimiento para asegurarnos de que funciona perfectamente.",
+      "Sin herramientas. La colocas, la retiras y la limpias en segundos. Diseñada para encajar en tu rutina deportiva.",
+    gradient: "from-amber-500 to-yellow-400",
+  },
+  {
+    icon: Repeat,
+    title: "Probada en múltiples superficies",
+    description:
+      "Cemento, madera, baldosa o sintético. V-Step mantiene su desempeño de amortiguación y estabilidad en cualquier cancha.",
     gradient: "from-violet-500 to-purple-600",
   },
   {
     icon: Heart,
-    title: "Enfocados en el deportista",
+    title: "Hecha para el voleibolista amateur",
     description:
-      "Amamos el deporte. Sabemos lo que significa entrenar duro y queremos que tu calzado nunca sea el problema.",
+      "No somos una marca global. Somos un equipo que entiende los problemas reales de quienes entrenan y juegan de forma recreativa.",
     gradient: "from-rose-500 to-pink-500",
   },
 ];
@@ -73,18 +73,18 @@ export default function WhyUs() {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <span className="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-widest mb-4">
-            ¿Por qué FlexSole?
+            ¿Por qué V-Step?
           </span>
           <h2
             id="whyus-heading"
             className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
-            Calidad, velocidad y{" "}
-            <span className="text-gradient-brand">trato humano</span>
+            Tecnología pensada para{" "}
+            <span className="text-gradient-brand">el jugador real</span>
           </h2>
           <p className="text-slate-400 text-lg leading-relaxed">
-            Somos un emprendimiento deportivo apasionado por el rendimiento y
-            la comodidad. Cada plantilla es importante para nosotros.
+            V-Step no es solo una plantilla. Es una solución diseñada desde las
+            necesidades reales de los jugadores amateurs de voleibol.
           </p>
         </motion.div>
 

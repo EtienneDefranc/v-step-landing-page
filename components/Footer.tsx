@@ -25,17 +25,17 @@ export default function Footer() {
             <a
               href="#"
               className="flex items-center gap-2 font-black text-xl"
-              aria-label="FlexSole – inicio"
+              aria-label="V-Step – inicio"
             >
               <span className="flex items-center justify-center w-8 h-8 rounded-lg gradient-brand text-white">
                 <Footprints size={16} aria-hidden="true" />
               </span>
-              <span className="text-white">Flex</span>
-              <span className="text-gradient-brand">Sole</span>
+              <span className="text-white">V</span>
+              <span className="text-gradient-brand">-Step</span>
             </a>
             <p className="text-xs text-slate-600 text-center md:text-left max-w-xs">
-              Emprendimiento deportivo especializado en plantillas personalizadas
-              para voleibol y deporte recreativo. Ecuador.
+              Suela interna modular para jugadores amateurs de voleibol.
+              Absorción inteligente de impacto. Ecuador.
             </p>
           </div>
 
@@ -57,14 +57,14 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Social / WhatsApp */}
+          {/* Contact buttons */}
           <div className="flex items-center gap-3">
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-orange-700/50 text-orange-400 text-sm font-bold hover:bg-orange-500/10 transition-colors duration-200"
-              aria-label="Contactar FlexSole por WhatsApp"
+              aria-label="Contactar V-Step por WhatsApp"
             >
               <MessageCircle size={16} aria-hidden="true" />
               WhatsApp
@@ -72,7 +72,7 @@ export default function Footer() {
             <a
               href="#"
               className="w-9 h-9 rounded-full border border-slate-700 text-slate-500 hover:text-orange-400 hover:border-orange-700/50 flex items-center justify-center transition-colors duration-200"
-              aria-label="FlexSole en Instagram"
+              aria-label="Compartir V-Step"
             >
               <Share2 size={16} aria-hidden="true" />
             </a>
@@ -81,8 +81,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-700">
-          © {currentYear} FlexSole. Todos los derechos reservados. ·{" "}
-          <span className="text-slate-600">Plantillas deportivas personalizadas · Ecuador</span>
+          © {currentYear} V-Step. Todos los derechos reservados. ·{" "}
+          <span className="text-slate-600">
+            Suela interna modular para voleibol amateur · Ecuador
+          </span>
         </div>
       </div>
     </footer>

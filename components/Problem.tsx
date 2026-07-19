@@ -2,38 +2,38 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Footprints, BatteryLow, ShieldOff } from "lucide-react";
+import { BoneIcon, BatteryLow, AlertCircle } from "lucide-react";
 
 const problems = [
   {
-    icon: Footprints,
-    title: "Dolor en los pies",
+    icon: BoneIcon,
+    title: "Impacto repetitivo en las articulaciones",
     description:
-      "El uso prolongado de calzado sin soporte adecuado genera puntos de presión dolorosos, especialmente en el talón y el arco del pie durante entrenamientos intensos.",
-    color: "text-orange-500",
-    bg: "bg-orange-950/40",
-    border: "border-orange-800/40",
-    iconBg: "bg-orange-500/10",
+      "Cada salto y aterrizaje en voleibol genera fuerzas de hasta 3 veces tu peso corporal sobre tobillos, rodillas y caderas. Sin amortiguación adecuada, el impacto acumulado genera desgaste, inflamación y dolor crónico en los jugadores amateurs.",
+    color: "text-red-400",
+    bg: "bg-red-950/40",
+    border: "border-red-800/40",
+    iconBg: "bg-red-500/10",
   },
   {
     icon: BatteryLow,
-    title: "Fatiga y rendimiento bajo",
+    title: "Fatiga prematura y bajo rendimiento",
     description:
-      "Una plantilla genérica no distribuye correctamente el impacto. Esto provoca fatiga muscular prematura, menor resistencia y una recuperación más lenta entre sesiones.",
+      "Las plantillas genéricas de fábrica no distribuyen correctamente la presión del pie. Esto se traduce en fatiga muscular prematura durante los entrenamientos, menor tiempo de juego efectivo y recuperaciones más lentas entre sesiones.",
     color: "text-yellow-400",
     bg: "bg-yellow-950/40",
     border: "border-yellow-700/40",
     iconBg: "bg-yellow-400/10",
   },
   {
-    icon: ShieldOff,
-    title: "Riesgo de lesiones",
+    icon: AlertCircle,
+    title: "Calzado especializado fuera del alcance",
     description:
-      "Las plantillas estándar no se adaptan a la biomecánica individual de cada deportista. La falta de soporte y amortiguación aumenta el riesgo de torceduras, tendinitis y fascitis plantar.",
-    color: "text-red-400",
-    bg: "bg-red-950/40",
-    border: "border-red-800/40",
-    iconBg: "bg-red-500/10",
+      "El calzado deportivo de alto rendimiento con absorción profesional de impacto puede costar más de $150. Para la mayoría de jugadores amateurs, esto no es una opción viable, obligándolos a entrenar con equipamiento insuficiente.",
+    color: "text-orange-400",
+    bg: "bg-orange-950/40",
+    border: "border-orange-800/40",
+    iconBg: "bg-orange-500/10",
   },
 ];
 
@@ -58,7 +58,6 @@ export default function Problem() {
       aria-labelledby="problem-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
@@ -73,17 +72,16 @@ export default function Problem() {
             id="problem-heading"
             className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
-            Una plantilla genérica{" "}
-            <span className="text-red-400">te está frenando</span>
+            Jugar voleibol debería ser disfrute,{" "}
+            <span className="text-red-400">no dolor</span>
           </h2>
           <p className="text-slate-400 text-lg leading-relaxed">
-            Cada pie es único. Usar una plantilla de talla única afecta tu
-            rendimiento, aumenta la fatiga y puede causarte lesiones que te
-            sacan del juego.
+            Los jugadores amateurs de voleibol enfrentan un problema real: el
+            impacto repetitivo sobre canchas duras sin la protección adecuada
+            afecta su rendimiento y, a largo plazo, su salud articular.
           </p>
         </motion.div>
 
-        {/* Cards */}
         <motion.div
           variants={containerVariants}
           initial="hidden"

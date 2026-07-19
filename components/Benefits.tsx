@@ -2,50 +2,56 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Smile, Shield, Zap, Target, Sliders, Gem } from "lucide-react";
+import { Zap, Clock, Target, Footprints, Sliders, Gem } from "lucide-react";
 
 const benefits = [
   {
-    icon: Smile,
-    title: "Mayor comodidad",
-    description:
-      "Adiós a las ampollas y puntos de presión. Cada milímetro de la plantilla está donde lo necesitas.",
-    gradient: "from-orange-500 to-amber-500",
-  },
-  {
-    icon: Shield,
-    title: "Mejor soporte",
-    description:
-      "Arco, talón y metatarso con soporte exacto para tu tipo de pie y biomecánica.",
-    gradient: "from-amber-500 to-yellow-400",
-  },
-  {
     icon: Zap,
-    title: "Distribución del impacto",
+    title: "Reduce el impacto articular",
     description:
-      "Amortiguación inteligente que reduce el estrés articular en cada salto y paso.",
-    gradient: "from-yellow-400 to-lime-400",
+      "Disminuye el impacto que reciben pies, tobillos y rodillas durante los saltos y aterrizajes, reduciendo la fatiga y el riesgo de molestias por entrenamientos frecuentes en superficies duras.",
+    gradient: "from-orange-500 to-amber-500",
+    tag: "Beneficio principal",
+  },
+  {
+    icon: Clock,
+    title: "Más tiempo de entrenamiento",
+    description:
+      "Mayor comodidad durante el juego: el usuario puede entrenar más tiempo al sentir que la presión del pie se distribuye mejor y los impactos repetitivos se amortiguan.",
+    gradient: "from-blue-500 to-indigo-500",
+    tag: "Rendimiento",
   },
   {
     icon: Target,
-    title: "Estabilidad mejorada",
+    title: "Funciona en cualquier superficie",
     description:
-      "Mayor control en desplazamientos laterales, fundamentales en el voleibol y otros deportes de cancha.",
-    gradient: "from-orange-600 to-red-500",
+      "V-Step mantiene sus propiedades de amortiguación y estabilidad en canchas de cemento, madera, baldosas o superficies sintéticas, sin deteriorarse ni perder agarre.",
+    gradient: "from-emerald-500 to-teal-500",
+    tag: "Versatilidad",
+  },
+  {
+    icon: Footprints,
+    title: "Compatible con tu zapatilla",
+    description:
+      "Se adapta a la mayoría de modelos de zapatilla deportiva sin modificaciones. Simplemente retiras la plantilla original y colocas tu V-Step.",
+    gradient: "from-amber-500 to-yellow-400",
+    tag: "Compatibilidad",
   },
   {
     icon: Sliders,
-    title: "100% personalizable",
+    title: "Fácil de usar y limpiar",
     description:
-      "Configura densidad, altura de arco, material y zona de amortiguación según tus preferencias.",
-    gradient: "from-blue-500 to-indigo-500",
+      "Colocación, remoción y limpieza en segundos, sin herramientas ni conocimientos especiales. Diseñada para encajar en tu rutina deportiva.",
+    gradient: "from-orange-600 to-red-500",
+    tag: "Facilidad",
   },
   {
     icon: Gem,
-    title: "Materiales resistentes",
+    title: "Accesible y duradera",
     description:
-      "EVA de alta densidad y espuma de memoria seleccionados para durar temporadas completas.",
-    gradient: "from-purple-500 to-indigo-500",
+      "Una alternativa económica al calzado especializado. Materiales EVA, viscoelástico y caucho seleccionados para mantener sus propiedades durante toda la temporada.",
+    gradient: "from-violet-500 to-purple-600",
+    tag: "Valor",
   },
 ];
 
@@ -73,18 +79,18 @@ export default function Benefits() {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <span className="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-widest mb-4">
-            Beneficios
+            Propuesta de Valor
           </span>
           <h2
             id="benefits-heading"
             className="text-3xl sm:text-4xl font-black text-white mb-4"
           >
-            Diseñadas para{" "}
-            <span className="text-gradient-brand">rendir al máximo</span>
+            Lo que V-Step{" "}
+            <span className="text-gradient-brand">hace por ti</span>
           </h2>
           <p className="text-slate-400 text-lg leading-relaxed">
-            Cada característica de FlexSole está pensada para que entrenes
-            mejor, te lesiones menos y disfrutes más el deporte.
+            Cada beneficio está pensado para que entrenes más, te lastimes
+            menos y disfrutes el voleibol como mereces.
           </p>
         </motion.div>
 
@@ -103,16 +109,18 @@ export default function Benefits() {
                 className="card-hover group bg-slate-800/50 border border-slate-700/50 rounded-2xl p-7 flex flex-col gap-4"
                 aria-label={b.title}
               >
-                <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${b.gradient} flex items-center justify-center text-white shadow-lg`}
-                >
-                  <Icon size={22} aria-hidden="true" />
+                <div className="flex items-start justify-between">
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${b.gradient} flex items-center justify-center text-white shadow-lg shrink-0`}>
+                    <Icon size={22} aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-bold text-slate-600 bg-slate-800 px-2 py-1 rounded-full">
+                    {b.tag}
+                  </span>
                 </div>
                 <div>
                   <h3 className="font-black text-white text-lg mb-1.5">{b.title}</h3>
                   <p className="text-slate-400 text-sm leading-relaxed">{b.description}</p>
                 </div>
-                {/* Bottom accent on hover */}
                 <div
                   aria-hidden="true"
                   className={`h-0.5 w-0 group-hover:w-full rounded-full bg-gradient-to-r ${b.gradient} transition-all duration-500`}

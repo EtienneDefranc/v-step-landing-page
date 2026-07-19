@@ -9,47 +9,45 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "FlexSole | Plantillas Deportivas Personalizadas",
+  title: "V-Step | Suela Interna Modular para Voleibol",
   description:
-    "FlexSole crea plantillas deportivas personalizables para voleibol y deporte recreativo. Mayor comodidad, mejor soporte y menos lesiones. Personaliza la tuya por WhatsApp.",
+    "V-Step es la suela interna modular diseñada para jugadores amateurs de voleibol. Absorbe el impacto de saltos y aterrizajes, protege tus articulaciones y se adapta a tu calzado. Accesible y sin necesidad de calzado especializado.",
   keywords: [
-    "plantillas deportivas",
-    "plantillas personalizadas",
-    "voleibol",
-    "soporte plantar",
-    "plantillas para zapatos",
-    "comodidad deportiva",
-    "prevención de lesiones",
-    "plantillas Ecuador",
+    "plantilla voleibol",
+    "suela interna modular",
+    "absorción de impacto",
+    "voleibol amateur",
+    "protección articulaciones",
+    "plantilla EVA",
+    "plantilla viscoelástica",
+    "voleibol Ecuador",
+    "V-Step",
   ],
-  authors: [{ name: "FlexSole" }],
+  authors: [{ name: "V-Step" }],
   openGraph: {
-    title: "FlexSole | Plantillas Deportivas Personalizadas",
+    title: "V-Step | Suela Interna Modular para Voleibol",
     description:
-      "Plantillas deportivas hechas a tu medida. Más comodidad, mejor rendimiento, sin lesiones.",
+      "Suela interna modular con absorción inteligente de impacto para jugadores amateurs de voleibol. Protege tus articulaciones sin comprar calzado costoso.",
     type: "website",
     locale: "es_EC",
-    siteName: "FlexSole",
+    siteName: "V-Step",
     images: [
       {
-        url: "/hero-insoles.png",
+        url: "/vstep-hero.png",
         width: 1200,
         height: 630,
-        alt: "FlexSole – Plantillas Deportivas Personalizadas",
+        alt: "V-Step – Suela Interna Modular para Voleibol",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FlexSole | Plantillas Deportivas Personalizadas",
+    title: "V-Step | Suela Interna Modular para Voleibol",
     description:
-      "Plantillas deportivas hechas a tu medida. Más comodidad, mejor rendimiento.",
-    images: ["/hero-insoles.png"],
+      "Protege tus articulaciones con la suela modular diseñada para voleibol amateur.",
+    images: ["/vstep-hero.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({

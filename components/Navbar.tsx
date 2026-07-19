@@ -7,7 +7,7 @@ import { WHATSAPP_URL } from "@/lib/constants";
 
 const navLinks = [
   { label: "El Problema", href: "#problema" },
-  { label: "Nuestra Solución", href: "#solucion" },
+  { label: "La Solución", href: "#solucion" },
   { label: "Beneficios", href: "#beneficios" },
   { label: "Cómo Funciona", href: "#como-funciona" },
   { label: "FAQ", href: "#faq" },
@@ -37,19 +37,15 @@ export default function Navbar() {
         aria-label="Navegación principal"
       >
         {/* Logo */}
-        <a
-          href="#"
-          className="flex items-center gap-2 font-black text-xl"
-          aria-label="FlexSole – inicio"
-        >
+        <a href="#" className="flex items-center gap-2 font-black text-xl" aria-label="V-Step – inicio">
           <span className="flex items-center justify-center w-8 h-8 rounded-lg gradient-brand text-white">
             <Footprints size={17} aria-hidden="true" />
           </span>
-          <span className="text-white">Flex</span>
-          <span className="text-gradient-brand">Sole</span>
+          <span className="text-white">V</span>
+          <span className="text-gradient-brand">-Step</span>
         </a>
 
-        {/* Desktop nav links */}
+        {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-6 list-none" role="list">
           {navLinks.map((link) => (
             <li key={link.href}>
@@ -69,9 +65,9 @@ export default function Navbar() {
           target="_blank"
           rel="noopener noreferrer"
           className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full gradient-brand text-white text-sm font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:opacity-95 transition-all duration-200"
-          aria-label="Personalizar plantilla por WhatsApp"
+          aria-label="Pedir mi V-Step por WhatsApp"
         >
-          Personalizar Plantilla
+          Pedir mi V-Step
         </a>
 
         {/* Mobile hamburger */}
@@ -115,9 +111,8 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full text-center py-3 rounded-full gradient-brand text-white text-sm font-bold"
-                  aria-label="Personalizar plantilla deportiva"
                 >
-                  Personalizar Plantilla
+                  Pedir mi V-Step
                 </a>
               </li>
             </ul>
